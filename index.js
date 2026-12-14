@@ -24,7 +24,7 @@ function verifyTelegram(initData){
   const user=JSON.parse(p.get('user')||'{}'); if(!user.id) throw new Error('Немає даних гравця.'); return user;
 }
 function upsertPlayer(u){db.prepare(`INSERT INTO players(id,name,avatar) VALUES(?,?,?) ON CONFLICT(id) DO UPDATE SET name=excluded.name, avatar=excluded.avatar`).run(String(u.id),[u.first_name,u.last_name].filter(Boolean).join(' ')||'Гравець',u.photo_url||'');}
-function roomFor(socket){for(const r of rooms.values()) if(r.members.has(String(socket.user.id)) return r;return null;}
+function roomFor(socket){for(const r of rooms.values())if(r.members.has(String(socket.user.id))) return r;return null;}
 function emitRoom(room){for(const id of room.members.keys()){const s=io.sockets.sockets.get(room.members.get(id));if(s)s.emit('state',room.game?publicState(room.game,id):{roomCode:room.code,players:[...room.members.keys()],mode:room.mode,started:false,host:room.host});}}
 function finishStats(room){const g=room.game,r=g.result; for(const id of g.seats){const p=db.prepare('SELECT * FROM players WHERE id=?').get(id);if(!p)continue;let win=false,loss=false,draw=r.type==='draw',barrel=false;if(g.mode==='2v2'){const team=g.seats.indexOf(id)%2===0?'A':'B';win=r.winners?.includes(team)||false;loss=r.losers?.includes(team)||false;barrel=r.type==='barrel'&&r.losers?.includes(team);}else{win=r.winners?.includes(id)||false;loss=r.losers?.includes(id)||false;barrel=r.type==='barrel'&&r.losers?.includes(id);}db.prepare('UPDATE players SET played=played+1,wins=wins+?,losses=losses+?,draws=draws+?,barrels=barrels+? WHERE id=?').run(+win,+loss,+draw,+barrel,id);}}
 
