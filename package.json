@@ -1,0 +1,9 @@
+{
+  "name": "cherkasy-fillet",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {"dev": "node server/index.js", "start": "node server/index.js"},
+  "engines": {"node": ">=20"},
+  "dependencies": {"better-sqlite3": "^11.8.1", "express": "^4.21.2", "socket.io": "^4.8.1"}
+}
