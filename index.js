@@ -11,7 +11,7 @@ const __dirname=path.dirname(fileURLToPath(import.meta.url));
 const app=express(); const server=http.createServer(app); const io=new Server(server,{cors:{origin:true,credentials:true}});
 const db=new Database(path.join(__dirname,'stats.sqlite'));
 db.exec(`CREATE TABLE IF NOT EXISTS players(id TEXT PRIMARY KEY, name TEXT, avatar TEXT, played INTEGER DEFAULT 0, wins INTEGER DEFAULT 0, losses INTEGER DEFAULT 0, draws INTEGER DEFAULT 0, barrels INTEGER DEFAULT 0);`);
-app.use(express.static(__dirname)));
+app.use(express.static(__dirname));
 const rooms=new Map();
 function verifyTelegram(initData){
   if(process.env.NODE_ENV!=='production' && !process.env.BOT_TOKEN) return {id:'dev-user',first_name:'Тестовий гравець'};
